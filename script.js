@@ -1,4 +1,5 @@
 const button = document.querySelector("#click-button");
+const resetButton = document.querySelector("#reset-button");
 const message = document.querySelector("#message");
 const countKey = "simple-button-app-click-count";
 const deploymentTime = document.querySelector("#deployment-time");
@@ -15,6 +16,12 @@ displayCount();
 button.addEventListener("click", () => {
   clicks += 1;
   localStorage.setItem(countKey, String(clicks));
+  displayCount();
+});
+
+resetButton.addEventListener("click", () => {
+  clicks = 0;
+  localStorage.setItem(countKey, "0");
   displayCount();
 });
 

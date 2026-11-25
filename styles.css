@@ -23,6 +23,13 @@ body {
   box-shadow: 0 1rem 2.5rem rgb(23 32 51 / 8%);
 }
 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
 button {
   padding: 0.75rem 1.25rem;
   color: #fff;
@@ -36,6 +43,15 @@ button {
 
 button:hover {
   background: #2947b5;
+}
+
+button.secondary {
+  color: #34415d;
+  background: #e9edf6;
+}
+
+button.secondary:hover {
+  background: #dce3f0;
 }
 
 button:focus-visible {
