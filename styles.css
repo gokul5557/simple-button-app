@@ -47,3 +47,27 @@ button:focus-visible {
   min-height: 1.5em;
   margin-bottom: 0;
 }
+
+.deployment {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #e6e9f0;
+  color: #536078;
+  font-size: 0.9rem;
+}
+
+.deployment h2 {
+  margin: 0 0 0.5rem;
+  color: #172033;
+  font-size: 1rem;
+}
+
+.deployment p {
+  margin: 0.35rem 0;
+}
+
+.deployment small {
+  display: block;
+  margin-top: 0.75rem;
+  line-height: 1.5;
+}
