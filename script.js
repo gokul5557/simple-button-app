@@ -29,24 +29,24 @@ function formatAge(milliseconds) {
   return `${minutes}m ago`;
 }
 
-async function showDeploymentTime() {
+async function showBuildTime() {
   try {
     const response = await fetch(`/deployment.json?nocache=${Date.now()}`, { cache: "no-store" });
-    if (!response.ok) throw new Error("Deployment timestamp unavailable");
+    if (!response.ok) throw new Error("Build time unavailable");
 
     const data = await response.json();
-    const startedAt = new Date(data.startedAt);
-    if (Number.isNaN(startedAt.getTime())) throw new Error("Invalid timestamp");
+    const builtAt = new Date(data.builtAt);
+    if (Number.isNaN(builtAt.getTime())) throw new Error("Invalid build time");
 
-    deploymentTime.textContent = `App started ${startedAt.toLocaleString()}`;
+    deploymentTime.textContent = `Image built ${builtAt.toLocaleString()}`;
     const updateAge = () => {
-      deploymentAge.textContent = `${formatAge(Date.now() - startedAt.getTime())} (your browser's estimate)`;
+      deploymentAge.textContent = `${formatAge(Date.now() - builtAt.getTime())} (estimated)`;
     };
     updateAge();
     setInterval(updateAge, 60000);
   } catch {
-    deploymentTime.textContent = "App start time is unavailable.";
+    deploymentTime.textContent = "Build time unavailable. Redeploy the latest commit in Coolify.";
   }
 }
 
-showDeploymentTime();
+showBuildTime();
