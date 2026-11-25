@@ -1,0 +1,49 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  color: #172033;
+  background: #f4f6fb;
+  font-family: system-ui, sans-serif;
+}
+
+.card {
+  width: min(100%, 28rem);
+  padding: 2.5rem;
+  text-align: center;
+  background: #fff;
+  border: 1px solid #e6e9f0;
+  border-radius: 1rem;
+  box-shadow: 0 1rem 2.5rem rgb(23 32 51 / 8%);
+}
+
+button {
+  padding: 0.75rem 1.25rem;
+  color: #fff;
+  background: #3457d5;
+  border: 0;
+  border-radius: 0.5rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #2947b5;
+}
+
+button:focus-visible {
+  outline: 3px solid #9db0ff;
+  outline-offset: 3px;
+}
+
+#message {
+  min-height: 1.5em;
+  margin-bottom: 0;
+}
