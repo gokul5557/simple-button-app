@@ -8,8 +8,8 @@ body {
   display: grid;
   place-items: center;
   padding: 1rem;
-  color: #172033;
-  background: #f4f6fb;
+  color: #153b3a;
+  background: #eef8f7;
   font-family: system-ui, sans-serif;
 }
 
@@ -18,9 +18,9 @@ body {
   padding: 2.5rem;
   text-align: center;
   background: #fff;
-  border: 1px solid #e6e9f0;
+  border: 1px solid #cde5e2;
   border-radius: 1rem;
-  box-shadow: 0 1rem 2.5rem rgb(23 32 51 / 8%);
+  box-shadow: 0 1rem 2.5rem rgb(21 59 58 / 10%);
 }
 
 .actions {
@@ -33,7 +33,7 @@ body {
 button {
   padding: 0.75rem 1.25rem;
   color: #fff;
-  background: #3457d5;
+  background: #087f8c;
   border: 0;
   border-radius: 0.5rem;
   font: inherit;
@@ -42,20 +42,20 @@ button {
 }
 
 button:hover {
-  background: #2947b5;
+  background: #066873;
 }
 
 button.secondary {
-  color: #34415d;
-  background: #e9edf6;
+  color: #245653;
+  background: #dcefed;
 }
 
 button.secondary:hover {
-  background: #dce3f0;
+  background: #c9e5e1;
 }
 
 button:focus-visible {
-  outline: 3px solid #9db0ff;
+  outline: 3px solid #78c9c0;
   outline-offset: 3px;
 }
 
@@ -67,14 +67,14 @@ button:focus-visible {
 .deployment {
   margin-top: 2rem;
   padding-top: 1.25rem;
-  border-top: 1px solid #e6e9f0;
-  color: #536078;
+  border-top: 1px solid #cde5e2;
+  color: #456b69;
   font-size: 0.9rem;
 }
 
 .deployment h2 {
   margin: 0 0 0.5rem;
-  color: #172033;
+  color: #153b3a;
   font-size: 1rem;
 }
 
