@@ -18,6 +18,12 @@
       </div>
       <p id="message" aria-live="polite"></p>
 
+      <section class="clock" aria-labelledby="clock-title">
+        <h2 id="clock-title">Your local time</h2>
+        <time id="current-time" aria-live="off">Loading time…</time>
+        <p id="current-date"></p>
+      </section>
+
       <section class="network" aria-labelledby="ip-title">
         <h2 id="ip-title">Current public IP</h2>
         <p id="public-ip" aria-live="polite">Checking your public IP…</p>

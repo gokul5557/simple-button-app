@@ -116,6 +116,7 @@ button:focus-visible {
   margin-bottom: 0;
 }
 
+.clock,
 .network,
 .deployment {
   margin-top: 2rem;
@@ -125,6 +126,7 @@ button:focus-visible {
   font-size: 0.9rem;
 }
 
+.clock h2,
 .network h2,
 .deployment h2 {
   margin: 0 0 0.5rem;
@@ -132,9 +134,23 @@ button:focus-visible {
   font-size: 1rem;
 }
 
+.clock p,
 .network p,
 .deployment p {
   margin: 0.35rem 0;
+}
+
+#current-time {
+  display: block;
+  color: var(--primary);
+  font-size: clamp(2rem, 10vw, 3rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+#current-date {
+  color: var(--text-secondary);
 }
 
 .network small,

@@ -4,6 +4,8 @@ const themeToggle = document.querySelector("#theme-toggle");
 const themeColor = document.querySelector('meta[name="theme-color"]');
 const message = document.querySelector("#message");
 const publicIp = document.querySelector("#public-ip");
+const currentTime = document.querySelector("#current-time");
+const currentDate = document.querySelector("#current-date");
 const countKey = "simple-button-app-click-count";
 const themeKey = "simple-button-app-theme";
 const deploymentTime = document.querySelector("#deployment-time");
@@ -45,6 +47,25 @@ resetButton.addEventListener("click", () => {
   localStorage.setItem(countKey, "0");
   displayCount();
 });
+
+function updateClock() {
+  const now = new Date();
+  currentTime.dateTime = now.toISOString();
+  currentTime.textContent = new Intl.DateTimeFormat(undefined, {
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+  }).format(now);
+  currentDate.textContent = new Intl.DateTimeFormat(undefined, {
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  }).format(now);
+}
+
+updateClock();
+setInterval(updateClock, 1000);
 
 async function showPublicIp() {
   try {
