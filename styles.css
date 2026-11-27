@@ -2,25 +2,77 @@
   box-sizing: border-box;
 }
 
+:root {
+  color-scheme: dark;
+  --page-background: #101827;
+  --card-background: #1b2537;
+  --card-border: #334155;
+  --text-primary: #f1f5f9;
+  --text-secondary: #b6c2d3;
+  --primary: #38bdf8;
+  --primary-hover: #7dd3fc;
+  --secondary: #334155;
+  --secondary-hover: #475569;
+  --secondary-text: #e2e8f0;
+  --focus: #7dd3fc;
+  --shadow: rgb(0 0 0 / 35%);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --page-background: #eef6ff;
+  --card-background: #ffffff;
+  --card-border: #d6e3f3;
+  --text-primary: #172033;
+  --text-secondary: #536078;
+  --primary: #3457d5;
+  --primary-hover: #2947b5;
+  --secondary: #e9edf6;
+  --secondary-hover: #dce3f0;
+  --secondary-text: #34415d;
+  --focus: #9db0ff;
+  --shadow: rgb(23 32 51 / 12%);
+}
+
 body {
   min-height: 100vh;
   margin: 0;
   display: grid;
   place-items: center;
   padding: 1rem;
-  color: #153b3a;
-  background: #eef8f7;
+  color: var(--text-primary);
+  background: var(--page-background);
   font-family: system-ui, sans-serif;
+  transition: color 180ms ease, background-color 180ms ease;
 }
 
 .card {
+  position: relative;
   width: min(100%, 28rem);
   padding: 2.5rem;
   text-align: center;
-  background: #fff;
-  border: 1px solid #cde5e2;
+  background: var(--card-background);
+  border: 1px solid var(--card-border);
   border-radius: 1rem;
-  box-shadow: 0 1rem 2.5rem rgb(21 59 58 / 10%);
+  box-shadow: 0 1rem 2.5rem var(--shadow);
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.theme-toggle {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--secondary);
+  color: var(--text-primary);
+  font-size: 1rem;
+}
+
+.theme-toggle:hover {
+  background: var(--secondary-hover);
 }
 
 .actions {
@@ -32,8 +84,8 @@ body {
 
 button {
   padding: 0.75rem 1.25rem;
-  color: #fff;
-  background: #087f8c;
+  color: #07111f;
+  background: var(--primary);
   border: 0;
   border-radius: 0.5rem;
   font: inherit;
@@ -42,20 +94,20 @@ button {
 }
 
 button:hover {
-  background: #066873;
+  background: var(--primary-hover);
 }
 
 button.secondary {
-  color: #245653;
-  background: #dcefed;
+  color: var(--secondary-text);
+  background: var(--secondary);
 }
 
 button.secondary:hover {
-  background: #c9e5e1;
+  background: var(--secondary-hover);
 }
 
 button:focus-visible {
-  outline: 3px solid #78c9c0;
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 
@@ -67,14 +119,14 @@ button:focus-visible {
 .deployment {
   margin-top: 2rem;
   padding-top: 1.25rem;
-  border-top: 1px solid #cde5e2;
-  color: #456b69;
+  border-top: 1px solid var(--card-border);
+  color: var(--text-secondary);
   font-size: 0.9rem;
 }
 
 .deployment h2 {
   margin: 0 0 0.5rem;
-  color: #153b3a;
+  color: var(--text-primary);
   font-size: 1rem;
 }
 
