@@ -3,6 +3,7 @@ const resetButton = document.querySelector("#reset-button");
 const themeToggle = document.querySelector("#theme-toggle");
 const themeColor = document.querySelector('meta[name="theme-color"]');
 const message = document.querySelector("#message");
+const publicIp = document.querySelector("#public-ip");
 const countKey = "simple-button-app-click-count";
 const themeKey = "simple-button-app-theme";
 const deploymentTime = document.querySelector("#deployment-time");
@@ -45,6 +46,19 @@ resetButton.addEventListener("click", () => {
   displayCount();
 });
 
+async function showPublicIp() {
+  try {
+    const response = await fetch("https://api.ipify.org?format=json", { cache: "no-store" });
+    if (!response.ok) throw new Error("IP lookup failed");
+
+    const data = await response.json();
+    if (typeof data.ip !== "string" || !data.ip.trim()) throw new Error("Invalid IP response");
+    publicIp.textContent = data.ip;
+  } catch {
+    publicIp.textContent = "Public IP unavailable. Check your connection and try again.";
+  }
+}
+
 function formatAge(milliseconds) {
   const totalMinutes = Math.floor(milliseconds / 60000);
   const days = Math.floor(totalMinutes / 1440);
@@ -76,4 +90,5 @@ async function showBuildTime() {
   }
 }
 
+showPublicIp();
 showBuildTime();

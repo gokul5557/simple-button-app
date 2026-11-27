@@ -3,12 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f4f6fb" />
+    <meta name="theme-color" content="#101827" />
     <title>Simple Button App</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <main class="card">
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme">☀️</button>
       <h1>Simple Button App</h1>
       <p>Click the button to try it.</p>
       <div class="actions">
@@ -16,6 +17,12 @@
         <button id="reset-button" class="secondary" type="button">Reset count</button>
       </div>
       <p id="message" aria-live="polite"></p>
+
+      <section class="network" aria-labelledby="ip-title">
+        <h2 id="ip-title">Current public IP</h2>
+        <p id="public-ip" aria-live="polite">Checking your public IP…</p>
+        <small>Your public IP is looked up by ipify. This does not show your device’s local network address.</small>
+      </section>
 
       <section class="deployment" aria-labelledby="deployment-title">
         <h2 id="deployment-title">Latest build</h2>
