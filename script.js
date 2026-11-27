@@ -1,11 +1,31 @@
 const button = document.querySelector("#click-button");
 const resetButton = document.querySelector("#reset-button");
+const themeToggle = document.querySelector("#theme-toggle");
+const themeColor = document.querySelector('meta[name="theme-color"]');
 const message = document.querySelector("#message");
 const countKey = "simple-button-app-click-count";
+const themeKey = "simple-button-app-theme";
 const deploymentTime = document.querySelector("#deployment-time");
 const deploymentAge = document.querySelector("#deployment-age");
 
 let clicks = Number(localStorage.getItem(countKey)) || 0;
+
+function applyTheme(theme) {
+  const isLight = theme === "light";
+  document.documentElement.dataset.theme = isLight ? "light" : "dark";
+  themeToggle.textContent = isLight ? "🌙" : "☀️";
+  themeToggle.setAttribute("aria-label", isLight ? "Switch to dark theme" : "Switch to light theme");
+  themeToggle.setAttribute("title", isLight ? "Switch to dark theme" : "Switch to light theme");
+  themeColor.setAttribute("content", isLight ? "#eef6ff" : "#101827");
+}
+
+applyTheme(localStorage.getItem(themeKey) || "dark");
+
+themeToggle.addEventListener("click", () => {
+  const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  localStorage.setItem(themeKey, nextTheme);
+  applyTheme(nextTheme);
+});
 
 function displayCount() {
   message.textContent = `You clicked the button ${clicks} ${clicks === 1 ? "time" : "times"}!`;
