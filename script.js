@@ -19,7 +19,7 @@ function applyTheme(theme) {
   themeToggle.textContent = isLight ? "🌙" : "☀️";
   themeToggle.setAttribute("aria-label", isLight ? "Switch to dark theme" : "Switch to light theme");
   themeToggle.setAttribute("title", isLight ? "Switch to dark theme" : "Switch to light theme");
-  themeColor.setAttribute("content", isLight ? "#eef6ff" : "#101827");
+  themeColor.setAttribute("content", isLight ? "#effaf3" : "#071912");
 }
 
 applyTheme(localStorage.getItem(themeKey) || "dark");
