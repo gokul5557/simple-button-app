@@ -4,7 +4,7 @@
 
 :root {
   color-scheme: dark;
-  --page-background: #1a0808;
+  --page-background: #ffffff;
   --card-background: #281111;
   --card-border: #553030;
   --text-primary: #fff5f5;
@@ -21,7 +21,7 @@
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --page-background: #fff4f4;
+  --page-background: #ffffff;
   --card-background: #ffffff;
   --card-border: #efd0d0;
   --text-primary: #431818;
